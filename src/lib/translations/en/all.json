@@ -64,5 +64,16 @@
   "formEmail": "Email address",
   "formPhone": "Phone number",
   "formMessage": "Message",
-  "formSubmit": "Send"
+  "formSubmit": "Send",
+  "navEvents": "Events",
+  "navDocs": "Docs",
+  "homeEventsTeaser": "Talks, meetups and other events around the project.",
+  "homeDocsTeaser": "User and developer manual for the application.",
+  "eventsTitle": "Events",
+  "eventsMeta": "Talks, meetups and other events around the Kefer project.",
+  "eventsUpcoming": "Upcoming",
+  "eventsPast": "Past",
+  "eventsNoneUpcoming": "No events are scheduled at the moment.",
+  "eventsBack": "Back to Events",
+  "contentFallback": "This content is not available in English yet; showing the original version."
 }

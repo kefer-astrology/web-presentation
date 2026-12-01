@@ -64,5 +64,16 @@
   "formEmail": "E-mailová adresa",
   "formPhone": "Telefonní číslo",
   "formMessage": "Zpráva",
-  "formSubmit": "Odeslat"
+  "formSubmit": "Odeslat",
+  "navEvents": "Události",
+  "navDocs": "Dokumentace",
+  "homeEventsTeaser": "Přednášky, setkání a další akce kolem projektu.",
+  "homeDocsTeaser": "Uživatelský a vývojářský manuál aplikace.",
+  "eventsTitle": "Události",
+  "eventsMeta": "Přednášky, setkání a další události kolem projektu Kefer.",
+  "eventsUpcoming": "Nadcházející",
+  "eventsPast": "Proběhlé",
+  "eventsNoneUpcoming": "Momentálně nejsou naplánované žádné události.",
+  "eventsBack": "Zpět na Události",
+  "contentFallback": "Tento obsah zatím není v češtině, zobrazujeme původní verzi."
 }

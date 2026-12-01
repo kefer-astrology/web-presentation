@@ -1,6 +1,11 @@
 <script>
-  import { asset, resolve } from '$app/paths';
+  import { asset } from '$app/paths';
+  import { page } from '$app/state';
   import { t, locales, locale, defaultLocale } from '$lib/translations';
+  import { href, switchLang } from '$lib/i18n.js';
+  import { DOCS_URL } from '$lib/site.js';
+
+  const lang = $derived($locale ?? defaultLocale);
 
   let aboutAppOpen = $state(false);
   let aboutUsOpen = $state(false);
@@ -53,24 +58,10 @@
     }
   }
 
-  /** @param {string} lang */
-  function toggleLanguage(lang) {
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('locale', lang);
-    }
-    locale.set(lang);
-    locale.forceSet(lang);
-    langOpen = false;
-  }
-
-  /** @param {KeyboardEvent} event @param {string} lang */
-  function handleKeyPress(event, lang) {
-    if (event.key === 'Enter' || event.key === ' ') toggleLanguage(lang);
-  }
 </script>
 
 <nav class="navbar" id="mainNav">
-  <a class="logo" href={resolve('/#start')} aria-label="Kefer Astrology – domů">
+  <a class="logo" href={href(lang)} aria-label="Kefer Astrology – domů">
     <img src={asset('/Kefer_logo.webp')} alt="Kefer Astrology" class="logo-img" width="180" height="56" />
   </a>
 
@@ -95,24 +86,26 @@
         onmouseenter={enterAboutApp}
         onmouseleave={leaveAboutApp}
       >
-        <a class="nav-link" href={resolve('/o-aplikaci')}>
+        <a class="nav-link" href={href(lang, '/o-aplikaci')}>
           {$t('all.navAbout')}
         </a>
         {#if aboutAppOpen}
           <ul class="dropdown-menu" role="menu">
-            <li><a href={resolve('/o-aplikaci#supported-os')} role="menuitem">{$t('all.about4')}</a></li>
-            <li><a href={resolve('/o-aplikaci#about1')} role="menuitem">{$t('all.about1')}</a></li>
-            <li><a href={resolve('/o-aplikaci#about2')} role="menuitem">{$t('all.about2')}</a></li>
-            <li><a href={resolve('/o-aplikaci#about3')} role="menuitem">{$t('all.about3')}</a></li>
-            <li><a href={resolve('/o-aplikaci#function')} role="menuitem">{$t('all.functions')}</a></li>
-            <li><a href={resolve('/o-aplikaci#astrolab')} role="menuitem">{$t('all.astrolab')}</a></li>
-            <li><a href={resolve('/o-aplikaci#kefer')} role="menuitem">{$t('all.kefer')}</a></li>
-            <li><a href={resolve('/o-aplikaci#oss')} role="menuitem">{$t('all.openSource')}</a></li>
-            <li><a href={resolve('/o-aplikaci#download')} role="menuitem">{$t('all.download')}</a></li>
+            <li><a href={href(lang, '/o-aplikaci#supported-os')} role="menuitem">{$t('all.about4')}</a></li>
+            <li><a href={href(lang, '/o-aplikaci#about1')} role="menuitem">{$t('all.about1')}</a></li>
+            <li><a href={href(lang, '/o-aplikaci#about2')} role="menuitem">{$t('all.about2')}</a></li>
+            <li><a href={href(lang, '/o-aplikaci#about3')} role="menuitem">{$t('all.about3')}</a></li>
+            <li><a href={href(lang, '/o-aplikaci#function')} role="menuitem">{$t('all.functions')}</a></li>
+            <li><a href={href(lang, '/o-aplikaci#astrolab')} role="menuitem">{$t('all.astrolab')}</a></li>
+            <li><a href={href(lang, '/o-aplikaci#kefer')} role="menuitem">{$t('all.kefer')}</a></li>
+            <li><a href={href(lang, '/o-aplikaci#oss')} role="menuitem">{$t('all.openSource')}</a></li>
+            <li><a href={href(lang, '/o-aplikaci#download')} role="menuitem">{$t('all.download')}</a></li>
           </ul>
         {/if}
       </div>
-      <a class="nav-link" href={resolve('/news')}>{$t('all.navBlog')}</a>
+      <a class="nav-link" href={href(lang, '/news')}>{$t('all.navBlog')}</a>
+      <a class="nav-link" href={href(lang, '/events')}>{$t('all.navEvents')}</a>
+      <a class="nav-link" href={DOCS_URL} target="_blank" rel="noopener noreferrer">{$t('all.navDocs')}</a>
       <div
         class="nav-dropdown"
         role="group"
@@ -120,12 +113,12 @@
         onmouseenter={enterAboutUs}
         onmouseleave={leaveAboutUs}
       >
-        <a class="nav-link" href={resolve('/o-nas')}>{$t('all.navAboutUs')}</a>
+        <a class="nav-link" href={href(lang, '/o-nas')}>{$t('all.navAboutUs')}</a>
         {#if aboutUsOpen}
           <ul class="dropdown-menu" role="menu">
-            <li><a href={resolve('/o-nas#vize')} role="menuitem">{$t('all.visionTitle')}</a></li>
-            <li><a href={resolve('/o-nas#donation')} role="menuitem">{$t('all.donate')}</a></li>
-            <li><a href={resolve('/o-nas#form')} role="menuitem">{$t('all.contactUs')}</a></li>
+            <li><a href={href(lang, '/o-nas#vize')} role="menuitem">{$t('all.visionTitle')}</a></li>
+            <li><a href={href(lang, '/o-nas#donation')} role="menuitem">{$t('all.donate')}</a></li>
+            <li><a href={href(lang, '/o-nas#form')} role="menuitem">{$t('all.contactUs')}</a></li>
           </ul>
         {/if}
       </div>
@@ -145,23 +138,23 @@
         aria-expanded={langOpen}
         onclick={() => (langOpen = !langOpen)}
       >
-        <img src={asset(`/${$locale ?? defaultLocale}.svg`)} alt="" width="20" height="20" />
-        <span>{$t(`lang.${$locale ?? defaultLocale}`)}</span>
+        <img src={asset(`/${lang}.svg`)} alt="" width="20" height="20" />
+        <span>{$t(`lang.${lang}`)}</span>
       </button>
       {#if langOpen}
         <ul class="dropdown-menu lang-menu" role="menu">
-          {#each $locales as lang}
+          {#each $locales as l}
             <li role="none">
-              <button
-                type="button"
+              <a
                 class="dropdown-item"
                 role="menuitem"
-                onclick={() => toggleLanguage(lang)}
-                onkeydown={(e) => handleKeyPress(e, lang)}
+                href={switchLang(page.url.pathname, l)}
+                hreflang={l}
+                onclick={() => (langOpen = false)}
               >
-                <img src={asset(`/${lang}.svg`)} alt="" width="20" height="20" />
-                {$t(`lang.${lang}`)}
-              </button>
+                <img src={asset(`/${l}.svg`)} alt="" width="20" height="20" />
+                {$t(`lang.${l}`)}
+              </a>
             </li>
           {/each}
         </ul>
@@ -179,29 +172,32 @@
       onkeydown={handleMobileMenuKeydown}
     >
       <div class="mobile-menu-inner">
-        <a class="mobile-link" href={resolve('/o-aplikaci')} onclick={closeMobileMenu}>{$t('all.navAbout')}</a>
-        <a class="mobile-link" href={resolve('/o-aplikaci#supported-os')} onclick={closeMobileMenu}>{$t('all.about4')}</a>
-        <a class="mobile-link" href={resolve('/o-aplikaci#about1')} onclick={closeMobileMenu}>{$t('all.about1')}</a>
-        <a class="mobile-link" href={resolve('/o-aplikaci#about2')} onclick={closeMobileMenu}>{$t('all.about2')}</a>
-        <a class="mobile-link" href={resolve('/o-aplikaci#about3')} onclick={closeMobileMenu}>{$t('all.about3')}</a>
-        <a class="mobile-link" href={resolve('/o-aplikaci#function')} onclick={closeMobileMenu}>{$t('all.functions')}</a>
-        <a class="mobile-link" href={resolve('/o-aplikaci#oss')} onclick={closeMobileMenu}>{$t('all.openSource')}</a>
-        <a class="mobile-link" href={resolve('/o-aplikaci#download')} onclick={closeMobileMenu}>{$t('all.download')}</a>
-        <a class="mobile-link" href={resolve('/news')} onclick={closeMobileMenu}>{$t('all.navBlog')}</a>
-        <a class="mobile-link" href={resolve('/o-nas')} onclick={closeMobileMenu}>{$t('all.navAboutUs')}</a>
-        <a class="mobile-link" href={resolve('/o-nas#vize')} onclick={closeMobileMenu}>{$t('all.visionTitle')}</a>
-        <a class="mobile-link" href={resolve('/o-nas#donation')} onclick={closeMobileMenu}>{$t('all.donate')}</a>
-        <a class="mobile-link" href={resolve('/o-nas#form')} onclick={closeMobileMenu}>{$t('all.contactUs')}</a>
+        <a class="mobile-link" href={href(lang, '/o-aplikaci')} onclick={closeMobileMenu}>{$t('all.navAbout')}</a>
+        <a class="mobile-link" href={href(lang, '/o-aplikaci#supported-os')} onclick={closeMobileMenu}>{$t('all.about4')}</a>
+        <a class="mobile-link" href={href(lang, '/o-aplikaci#about1')} onclick={closeMobileMenu}>{$t('all.about1')}</a>
+        <a class="mobile-link" href={href(lang, '/o-aplikaci#about2')} onclick={closeMobileMenu}>{$t('all.about2')}</a>
+        <a class="mobile-link" href={href(lang, '/o-aplikaci#about3')} onclick={closeMobileMenu}>{$t('all.about3')}</a>
+        <a class="mobile-link" href={href(lang, '/o-aplikaci#function')} onclick={closeMobileMenu}>{$t('all.functions')}</a>
+        <a class="mobile-link" href={href(lang, '/o-aplikaci#oss')} onclick={closeMobileMenu}>{$t('all.openSource')}</a>
+        <a class="mobile-link" href={href(lang, '/o-aplikaci#download')} onclick={closeMobileMenu}>{$t('all.download')}</a>
+        <a class="mobile-link" href={href(lang, '/news')} onclick={closeMobileMenu}>{$t('all.navBlog')}</a>
+        <a class="mobile-link" href={href(lang, '/events')} onclick={closeMobileMenu}>{$t('all.navEvents')}</a>
+        <a class="mobile-link" href={DOCS_URL} target="_blank" rel="noopener noreferrer" onclick={closeMobileMenu}>{$t('all.navDocs')}</a>
+        <a class="mobile-link" href={href(lang, '/o-nas')} onclick={closeMobileMenu}>{$t('all.navAboutUs')}</a>
+        <a class="mobile-link" href={href(lang, '/o-nas#vize')} onclick={closeMobileMenu}>{$t('all.visionTitle')}</a>
+        <a class="mobile-link" href={href(lang, '/o-nas#donation')} onclick={closeMobileMenu}>{$t('all.donate')}</a>
+        <a class="mobile-link" href={href(lang, '/o-nas#form')} onclick={closeMobileMenu}>{$t('all.contactUs')}</a>
         <div class="mobile-lang">
-          {#each $locales as lang}
-            <button
-              type="button"
+          {#each $locales as l}
+            <a
               class="mobile-lang-btn"
-              onclick={() => { toggleLanguage(lang); closeMobileMenu(); }}
+              href={switchLang(page.url.pathname, l)}
+              hreflang={l}
+              onclick={closeMobileMenu}
             >
-              <img src={asset(`/${lang}.svg`)} alt="" width="20" height="20" />
-              {$t(`lang.${lang}`)}
-            </button>
+              <img src={asset(`/${l}.svg`)} alt="" width="20" height="20" />
+              {$t(`lang.${l}`)}
+            </a>
           {/each}
         </div>
       </div>
@@ -376,6 +372,8 @@
     font-size: 0.875rem;
     font-weight: 500;
     text-align: left;
+    text-decoration: none;
+    box-sizing: border-box;
     cursor: pointer;
   }
 
@@ -466,6 +464,8 @@
     border-radius: 6px;
     font-size: 0.9rem;
     font-weight: 600;
+    color: #212529;
+    text-decoration: none;
     cursor: pointer;
   }
 
@@ -473,7 +473,7 @@
     background: #e9ecef;
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 860px) {
     .burger-btn {
       display: flex;
     }
@@ -483,7 +483,7 @@
     }
   }
 
-  @media (min-width: 601px) {
+  @media (min-width: 861px) {
     .mobile-menu {
       display: none !important;
     }
