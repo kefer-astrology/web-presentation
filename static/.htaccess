@@ -1,0 +1,35 @@
+# Apache config for the WEDOS build (npm run build:wedos). Ignored by GitHub Pages.
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+
+	# Uncomment once the HTTPS certificate is active for the domain
+	# RewriteCond %{HTTPS} !=on
+	# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+	# Site root: pick the language from the browser, Czech by default
+	RewriteCond %{HTTP:Accept-Language} ^en [NC]
+	RewriteRule ^$ /en/ [R=302,L]
+	RewriteRule ^$ /cs/ [R=302,L]
+
+	# Addresses used before languages moved into the URL
+	RewriteRule ^(o-aplikaci|o-nas|news)(/.*)?$ /cs/$1$2 [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+	<IfModule mod_setenvif.c>
+		# Hashed build files never change, so browsers may keep them for a year
+		SetEnvIf Request_URI "^/scripts/immutable/" IMMUTABLE_ASSET
+		Header set Cache-Control "public, max-age=31536000, immutable" env=IMMUTABLE_ASSET
+	</IfModule>
+	# Pages always revalidate so a new upload shows up immediately
+	<FilesMatch "\.(html|json)$">
+		Header set Cache-Control "no-cache"
+	</FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript application/json image/svg+xml
+</IfModule>

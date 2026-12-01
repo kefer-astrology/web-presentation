@@ -14,19 +14,24 @@ Náhled této prezentace je k dispozici na adrese https://kefer-astrology.github
 
 ## Vývoj
 
-- založeno na [SvelteKit](https://svelte.dev/docs/kit/introduction) kompilováno pomocí [Vite](https://vite.dev/guide/).
-- celé se to generuje pomocí `npm run build` (nebo jen náhled `npm run dev` / `npm run preview`). 
+- založeno na [SvelteKit](https://svelte.dev/docs/kit/introduction) kompilováno pomocí [Vite](https://vite.dev/guide/), vše se generuje jako statické HTML.
+- náhled při vývoji: `npm run dev`
 
-- celá logika se nachází v [`./src/routes/+page.svelte`](./src/routes/+page.svelte)
+### Sestavení
 
-- separátně je pak generovaná sekce novinek [`./src/routes/news/+page.svelte`](./src//routes//news/+page.svelte)
+- `npm run build:wedos` – web pro WEDOS do složky `build/` (kořen domény, včetně `.htaccess`). Obsah složky `build/` se celý nahraje přes FTP do kořene webu (smazat staré soubory, ať se nehromadí staré skripty).
+- `npm run build` – náhled pro GitHub Pages do složky `docs/` (adresa `/keferastrology.com`).
+- lokální kontrola výsledku: `cd build && python3 -m http.server` a otevřít http://localhost:8000
 
-- překlady jsou ve složce [`./src/lib/translations/`](./src/lib/translations/)
-    - [CZ texty / novinky](./src/lib/translations/cs/)
-    - [EN texty / novinky](./src/lib/translations/en/)
+### Struktura
+
+- jazyk je součástí adresy: `/cs/...`, `/en/...` (stránky v [`./src/routes/[lang=lang]/`](./src/routes/[lang=lang]/))
+- obsah v Markdownu – každá položka je složka, v ní jeden soubor na jazyk (`cs.md`, volitelně `en.md`; chybí-li překlad, zobrazí se česká verze s upozorněním):
+    - novinky [`./src/content/news/`](./src/content/news/) – hlavička `title`, `date`, `perex`, `image`
+    - události [`./src/content/events/`](./src/content/events/) – navíc `time`, `place`, `address`, `link`; dělí se automaticky na nadcházející a proběhlé
+- texty rozhraní (menu, tlačítka, krátké texty stránek) jsou v [`./src/lib/translations/`](./src/lib/translations/) (kontrola: `npm run translations:check`)
+- konfigurace Apache pro WEDOS [`./static/.htaccess`](./static/.htaccess)
 - základní barevná paleta [`./src/app.css`](./src/app.css)
-
-- časem si to tady zautomatizujeme - každá změna vygeneruje finální kod do složky `build`, odkud to pak musíme přenést na FTP (to nemůže být tady, protože jsou to senzitivní data).
 
 
 ## To-Do
